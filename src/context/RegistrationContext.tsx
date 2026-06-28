@@ -1,5 +1,5 @@
 import { createContext, useReducer, type ReactNode, type FC } from 'react'
-import type { RegistrationState, RegistrationAction, CalonSiswa } from '@/types'
+import type { RegistrationState, RegistrationAction } from '@/types'
 import { initialState } from '@/types'
 
 function registrationReducer(

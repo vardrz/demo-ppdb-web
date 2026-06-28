@@ -42,10 +42,11 @@ export const coordinateSchema = z.object({
   lng: z.number().min(-180).max(180),
 })
 
-export function validateField(schema: z.ZodSchema, value: unknown): string | null {
+export function validateField(schema: z.ZodTypeAny, value: unknown): string | null {
   const result = schema.safeParse(value)
   if (!result.success) {
-    const first = result.error.errors[0]
+    const issues = 'issues' in result.error ? result.error.issues : (result.error as any).errors ?? []
+    const first = issues[0]
     return first?.message ?? null
   }
   return null

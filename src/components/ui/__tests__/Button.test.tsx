@@ -25,7 +25,7 @@ describe('Button', () => {
   })
 
   it('shows spinner and disables when loading', () => {
-    const { container } = render(<Button loading>Save</Button>)
+    render(<Button loading>Save</Button>)
     const button = screen.getByRole('button')
     expect(button).toBeDisabled()
     expect(Spinner).toHaveBeenCalled()
